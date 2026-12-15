@@ -1,13 +1,17 @@
-export type SpellLevel = 'Cantrip' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'
+export type SpellType = 'Spell' | 'Cantrip'
+export type SortOption = 'alphabetical' | 'manual' | 'type'
+export type SpellDraft = Omit<Spell, 'id' | 'manualOrder'>
 
 export interface Spell {
   id: string
   manualOrder: number
   prepared: boolean
-  characterKnown: boolean
+  inSpellset: boolean
+  classes: string[]
   favorite: boolean
   spellName: string
-  spellLevel: SpellLevel
+  spellType: SpellType
+  spellLevel: number
   school: string
   castingTime: string
   range: string
@@ -23,7 +27,7 @@ export interface Spell {
   higherLevelScaling: string
   description: string
   notes: string
-  source: string
+  phbPage: string
 }
 
 export interface CharacterSettings {
@@ -34,23 +38,23 @@ export interface CharacterSettings {
 
 export interface SpellFilters {
   search: string
-  prepared: 'all' | 'yes' | 'no'
-  known: 'all' | 'yes' | 'no'
-  favorite: 'all' | 'yes' | 'no'
-  level: string
-  school: string
+  prepared: boolean
+  favorite: boolean
+  level: string[]
+  school: string[]
   concentration: 'all' | 'yes' | 'no'
-  damageType: string
+  damageType: string[]
+  showAboveLevel: boolean
 }
 
 export const defaultFilters: SpellFilters = {
   search: '',
-  prepared: 'all',
-  known: 'all',
-  favorite: 'all',
-  level: 'all',
-  school: 'all',
+  prepared: false,
+  favorite: false,
+  level: [],
+  school: [],
   concentration: 'all',
-  damageType: 'all',
+  damageType: [],
+  showAboveLevel: false,
 }
 

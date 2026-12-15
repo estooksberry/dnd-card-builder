@@ -8,22 +8,24 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "create-template": "node scripts/create-template.mjs"
+    "create-template": "node scripts/create-template.mjs",
+    "migrate-workbook": "node scripts/migrate-workbook.mjs"
   },
   "dependencies": {
     "@oxlint/binding-win32-x64-msvc": "^1.98.0",
     "@rolldown/binding-win32-x64-msvc": "^1.4.0",
-    "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
+    "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.3"
   }

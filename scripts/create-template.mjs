@@ -3,10 +3,11 @@ import * as XLSX from 'xlsx'
 const columns = [
   'ManualOrder',
   'Prepared',
-  'CharacterKnown',
   'Favorite',
   'SpellName',
+  'SpellType',
   'SpellLevel',
+  'Class',
   'School',
   'CastingTime',
   'Range',
@@ -22,17 +23,18 @@ const columns = [
   'HigherLevelScaling',
   'Description',
   'Notes',
-  'Source',
+  'PHB ##',
 ]
 
 const sampleRows = [
   {
     ManualOrder: 1,
     Prepared: true,
-    CharacterKnown: true,
     Favorite: true,
     SpellName: 'Fire Bolt',
-    SpellLevel: 'Cantrip',
+    SpellType: 'Cantrip',
+    SpellLevel: 1,
+    Class: 'Sorcerer',
     School: 'Evocation',
     CastingTime: '1 action',
     Range: '120 feet',
@@ -48,15 +50,16 @@ const sampleRows = [
     HigherLevelScaling: 'Damage increases at 5th, 11th, and 17th level.',
     Description: 'You hurl a mote of fire at a creature or object within range.',
     Notes: '',
-    Source: 'SRD 5.2',
+    'PHB ##': '',
   },
   {
     ManualOrder: 2,
     Prepared: true,
-    CharacterKnown: true,
     Favorite: false,
     SpellName: 'Mage Armor',
-    SpellLevel: '1',
+    SpellType: 'Spell',
+    SpellLevel: 1,
+    Class: 'Sorcerer',
     School: 'Abjuration',
     CastingTime: '1 action',
     Range: 'Touch',
@@ -72,15 +75,16 @@ const sampleRows = [
     HigherLevelScaling: '',
     Description: 'You touch a willing creature who is not wearing armor. Its base AC becomes 13 + its Dexterity modifier.',
     Notes: '',
-    Source: 'SRD 5.2',
+    'PHB ##': '',
   },
   {
     ManualOrder: 3,
     Prepared: false,
-    CharacterKnown: true,
     Favorite: true,
     SpellName: 'Magic Missile',
-    SpellLevel: '1',
+    SpellType: 'Spell',
+    SpellLevel: 1,
+    Class: 'Sorcerer',
     School: 'Evocation',
     CastingTime: '1 action',
     Range: '120 feet',
@@ -96,7 +100,7 @@ const sampleRows = [
     HigherLevelScaling: 'One additional dart for each spell slot level above 1st.',
     Description: 'You create three glowing darts of magical force. Each dart hits a creature of your choice.',
     Notes: '',
-    Source: 'SRD 5.2',
+    'PHB ##': '',
   },
 ]
 
@@ -104,5 +108,5 @@ const workbook = XLSX.utils.book_new()
 const worksheet = XLSX.utils.json_to_sheet(sampleRows, { header: columns })
 worksheet['!cols'] = columns.map((column) => ({ wch: Math.max(column.length + 2, 18) }))
 XLSX.utils.book_append_sheet(workbook, worksheet, 'Spells')
-XLSX.writeFile(workbook, 'Sorcerer_Spell_Database.xlsx')
+XLSX.writeFile(workbook, 'caster_spell_database.xlsx')
 
